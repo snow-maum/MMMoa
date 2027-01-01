@@ -1,6 +1,6 @@
 /* MMMoa 서비스워커: 앱 파일만 캐시합니다. 투자·가계 데이터는 localStorage에 있어 여기서 다루지 않습니다. */
-var CACHE='mmmoa-v1.18';
-var FILES=['./','./index.html','./manifest.webmanifest','./icons/apple-touch-icon.png','./icons/icon-192.png','./icons/icon-512.png','./icons/icon-maskable-512.png','./icons/favicon-32.png'];
+var CACHE='mmmoa-v1.19';
+var FILES=['./','./index.html','./manifest.webmanifest','./apple-touch-icon.png','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./favicon-32.png'];
 
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll(FILES);}).then(function(){return self.skipWaiting();}));

@@ -11,8 +11,8 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="ELS · 가계부 · 급여 · 자산 · 퇴직연금 관리">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <title>MMMoa</title>
 <style>
 :root{--selbg:#000;--selfg:#fff;--bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--sub:#6c6c70;--line:#e5e5ea;--blue:#0a84ff;--green:#1f9d55;--orange:#e07b00;--red:#d93025;--cb:#bfe3f1;--co:#fbd3b0;--cr:#f6b3ae;--pk:#f3dddc}
@@ -71,10 +71,13 @@ button.block{width:100%;margin-top:8px}
 .seg button.sg{background:var(--card);color:var(--text);padding:6px 14px;border:1px solid var(--text);font-size:14px}
 button.addbtn{font-size:14px}
 .seg button.sg.on{background:var(--text);color:var(--card)}
-.field{display:block;margin-bottom:12px}
+.field{display:block;width:100%;min-width:0;margin-bottom:12px}
 .field>span{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
-input,select,textarea{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+input,select,textarea{display:block;width:100%;min-width:0;max-width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+input[type=date],select{box-sizing:border-box;min-width:0;max-width:100%}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid2>*{min-width:0}
+@media(max-width:380px){.grid2{grid-template-columns:minmax(0,1fr)}}
 .kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);gap:12px}
 .kv:last-child{border-bottom:0}
 .kv span:first-child{color:var(--sub)}
