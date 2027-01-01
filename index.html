@@ -11,7 +11,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="ELS · 가계부 · 급여 · 자산 · 퇴직연금 관리">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png?v=1.20">
+<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png?v=1.21">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <title>MMMoa</title>
 <style>
@@ -19,7 +19,7 @@
 @media (prefers-color-scheme:dark){:root{--selbg:#f2f2f7;--selfg:#000;--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--sub:#9a9aa0;--line:#38383a;--blue:#4da3ff;--green:#34c759;--orange:#ff9f0a;--red:#ff6961;--cb:#1f4e63;--co:#6b4210;--cr:#6e2420;--pk:#4a2b2c}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{overflow-x:hidden}
-html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #app{max-width:1120px;margin:0 auto;padding:0 14px calc(env(safe-area-inset-bottom) + 40px)}
 h1{font-size:26px;margin:6px 2px 14px}
 h2{font-size:17px;margin:20px 2px 8px;display:flex;justify-content:space-between;align-items:center}
@@ -73,8 +73,10 @@ button.addbtn{font-size:14px}
 .seg button.sg.on{background:var(--text);color:var(--card)}
 .field{display:block;width:100%;min-width:0;margin-bottom:12px}
 .field>span{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
-input,select,textarea{display:block;width:100%;min-width:0;max-width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
-input[type=date],select{box-sizing:border-box;min-width:0;max-width:100%;width:100%}
+input:not([type=checkbox]):not([type=radio]),select,textarea{display:block;width:100%;min-width:0;max-width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+input:not([type=checkbox]):not([type=radio]),select{box-sizing:border-box;height:44px;min-width:0;max-width:100%;width:100%;line-height:normal}
+input[type=date]{-webkit-appearance:none;appearance:none;display:block;height:44px;min-height:44px;padding:10px;line-height:normal;font:inherit}
+textarea{min-height:88px;height:auto;line-height:1.4}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .grid2>*{min-width:0;max-width:100%}
 .grid2 .field{width:100%;min-width:0;max-width:100%}
@@ -97,7 +99,7 @@ input[type=date],select{box-sizing:border-box;min-width:0;max-width:100%;width:1
 .irow{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .irow>span{flex:0 0 130px;font-size:14px}
 .irow>input{flex:1;min-width:0}
-.pv{background:var(--card);border:1px dashed var(--blue);border-radius:10px;padding:10px;margin:0 0 12px;font-size:14px;line-height:1.6}
+.pv{background:var(--card);border:1px dashed var(--blue);border-radius:10px;padding:10px;margin:0 0 12px;font-size:14px;line-height:1.6;-webkit-text-size-adjust:100%;text-size-adjust:100%;overflow-wrap:anywhere}
 .pv.stk{position:-webkit-sticky;position:sticky;top:0;z-index:3}
 /* 입력/상세 화면: 상단 메뉴는 고정, 아래 내용만 스크롤 */
 .sheet{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;overflow:hidden}
