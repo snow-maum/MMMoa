@@ -11,7 +11,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="ELS · 가계부 · 급여 · 자산 · 퇴직연금 관리">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png?v=1.20">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <title>MMMoa</title>
 <style>
@@ -74,10 +74,18 @@ button.addbtn{font-size:14px}
 .field{display:block;width:100%;min-width:0;margin-bottom:12px}
 .field>span{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
 input,select,textarea{display:block;width:100%;min-width:0;max-width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
-input[type=date],select{box-sizing:border-box;min-width:0;max-width:100%}
+input[type=date],select{box-sizing:border-box;min-width:0;max-width:100%;width:100%}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.grid2>*{min-width:0}
-@media(max-width:380px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.grid2>*{min-width:0;max-width:100%}
+.grid2 .field{width:100%;min-width:0;max-width:100%}
+.grid2 .field input,.grid2 .field select{width:100%;min-width:0;max-width:100%}
+/* iPhone에서는 날짜/선택 입력의 Safari 고유 최소폭으로 옆 칸과 겹치지 않도록 한 줄씩 배치 */
+@media(max-width:600px){
+  .grid2{grid-template-columns:minmax(0,1fr);gap:0}
+  .grid2>*{width:100%;min-width:0;max-width:100%}
+  .grid2 .field{grid-column:1 / -1}
+  .grid2 input[type=date],.grid2 select{display:block;width:100%;min-width:0;max-width:100%}
+}
 .kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);gap:12px}
 .kv:last-child{border-bottom:0}
 .kv span:first-child{color:var(--sub)}
