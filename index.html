@@ -11,7 +11,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="description" content="ELS · 가계부 · 급여 · 자산 · 퇴직연금 관리">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png?v=1.21">
+<link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png?v=1.22">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <title>MMMoa</title>
 <style>
@@ -65,7 +65,7 @@ button.block{width:100%;margin-top:8px}
 .qgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
 .qc{display:block;text-align:center;min-width:0}
 .qc span{display:block;font-weight:600;font-size:clamp(9px,2.7vw,11px);letter-spacing:-.02em;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.qc input{width:100%;min-width:0;height:29px;text-align:center;padding:0 1px;border-radius:8px;font-size:clamp(10px,2.7vw,12px);letter-spacing:-.02em}
+.qc input{width:100%;min-width:0;height:29px;text-align:center;padding:0 1px;border-radius:8px;font-size:clamp(8px,2.2vw,10px);letter-spacing:-.03em}
 /* 진행중 / 상환완료 */
 .seg{display:flex;gap:6px;margin:0 0 10px;flex-wrap:wrap;align-items:center}
 .seg button.sg{background:var(--card);color:var(--text);padding:6px 14px;border:1px solid var(--text);font-size:14px}
@@ -181,6 +181,10 @@ svg.chart .d1{fill:var(--sub)}
 svg.chart .d2{fill:var(--blue)}
 svg.chart .d3{fill:var(--green)}
 @media (min-width:900px){table{font-size:15px}table.ret{font-size:14px}table.ret th{font-size:13px}}
+.name-status{display:inline-block;margin:3px 0 0;padding:2px 7px;border-radius:6px;font-size:11px;font-weight:700;line-height:1.35;vertical-align:middle}
+.name-status.ok{background:var(--cb);color:var(--green)}
+.name-status.warn{background:var(--co);color:var(--orange)}
+.name-status.done{background:var(--green);color:#fff}
 </style>
 </head>
 <body>
@@ -452,10 +456,10 @@ function headHtml(heads,mode){
   });
   return h+'</tr></thead>';
 }
-function nameCell(p){return esc(p.issuer)+' '+esc(p.productNumber)+(p.knockInOccurred?' <span class="bad" title="낙인 발생 기록">●</span>':'');}
+function nameCell(p){var s=redeemInfo(p),badge=s.t==='상환'?'done':(s.t==='OK'?'ok':(s.t==='NG'?'warn':''));return esc(p.issuer)+' '+esc(p.productNumber)+(badge?' <span class="name-status '+badge+'">'+s.t+'</span>':'')+(p.knockInOccurred?' <span class="bad" title="낙인 발생 기록">●</span>':'');}
 
 function activeTable(list){
-  var heads=[['name','상품명'],['principal','투자금액'],['round','차수'],['eval','평가일자'],['rate','이율'],['status','상환']].concat(COLS);
+  var heads=[['name','상품명'],['principal','투자금액'],['round','차수'],['eval','평가일자'],['rate','이율']].concat(COLS);
   var h='<div class="tw"><table>'+headHtml(heads,'active')+'<tbody>';
   var sum=0;
   list.forEach(function(p){
@@ -464,8 +468,7 @@ function activeTable(list){
     h+='<tr data-open="'+esc(p.id)+'"><td>'+nameCell(p)+'</td>'+
       '<td class="r num">'+(p.principal?grp(p.principal):'-')+'</td>'+
       '<td>'+roundOf(p)+'차</td><td class="num">'+(evalOf(p)||'-')+'</td>'+
-      '<td class="num">'+p.annualRate.toFixed(2)+'%</td>'+
-      '<td class="'+s.c+'"><b>'+s.t+'</b></td>';
+      '<td class="num">'+p.annualRate.toFixed(2)+'%</td>';
     COLS.forEach(function(c){
       var r=ratioOf(p,c[0]);
       if(r===undefined){h+='<td></td>';return;}
@@ -858,7 +861,7 @@ function renderSettings(){
   '<div class="note">ELS·지수·가계부·급여·Assets·Retire 데이터는 이 기기의 브라우저 저장소에만 보관되며 서버로 전송되지 않습니다. 브라우저 데이터 삭제, 저장공간 부족, 오래 미사용 시 사라질 수 있으니 정기적으로 백업하세요.</div>'+
   '<div class="note">백업 파일에는 급여·가계부·자산·퇴직연금 정보가 들어 있습니다. 공개 저장소나 공유 폴더에 올리지 마세요.</div></div>'+
   '<div class="card"><b>PC · 아이폰 함께 사용</b><div class="note">기기마다 데이터가 따로 저장됩니다. 한쪽에서 JSON 백업을 내보내 다른 쪽에서 가져오세요. 같은 상품·가계부 내역·급여 연도·Assets 일자·Retire 연도는 더 최근에 수정한 쪽이 유지됩니다. 삭제는 동기화되지 않습니다.</div></div>'+
-  '<div class="card"><b>정보</b><div class="note">MMMoa v1.18 · 자동 시세 조회 없음 · 외부 통신 없음</div>'+
+  '<div class="card"><b>정보</b><div class="note">MMMoa v1.22 · 자동 시세 조회 없음 · 외부 통신 없음</div>'+
   '<div class="note">아이폰: Safari → 공유 → 홈 화면에 추가 · PC: 같은 주소를 Chrome/Edge에서 열기</div></div>';
 }
 function render(){
